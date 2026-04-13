@@ -42,16 +42,19 @@ function stripeColor(status: string) {
 export function PRCard({ pr, showEmail = false }: { pr: PurchaseRequest; showEmail?: boolean }) {
 
   // Collect unique product/cart links across items
-  const productLinks = [...new Map(
+  const productLinksMap = new Map(
     pr.items
       .filter(i => i.productLink?.trim() && i.linkType !== 'sheet')
-      .map(i => [i.productLink, i])
-  ).values()]
+      .map(i => [i.productLink, i] as [string, typeof i])
+  )
+  const productLinks = Array.from(productLinksMap.values())
 
-  const sheetLinks = [...new Map([
+  const sheetLinksRaw = [
     ...pr.items.filter(i => i.quotationLink?.trim()).map(i => ({ href: i.quotationLink })),
     ...pr.items.filter(i => i.productLink?.trim() && i.linkType === 'sheet').map(i => ({ href: i.productLink })),
-  ].map(l => [l.href, l])).values()]
+  ]
+  const sheetLinksMap = new Map(sheetLinksRaw.map(l => [l.href, l] as [string, typeof l]))
+  const sheetLinks = Array.from(sheetLinksMap.values())
 
   // Customs
   const hasCustoms = pr.isImport
@@ -122,7 +125,7 @@ export function PRCard({ pr, showEmail = false }: { pr: PurchaseRequest; showEma
           {/* Why / Short description + vendor payments */}
           <div className="px-4 py-3 space-y-1">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Why</p>
-            {[...new Set(pr.items.map(i => i.reason).filter(Boolean))].map((r, i) => (
+            {Array.from(new Set(pr.items.map(i => i.reason).filter(Boolean))).map((r, i) => (
               <p key={i} className="text-xs text-gray-600 leading-snug">{r}</p>
             ))}
 

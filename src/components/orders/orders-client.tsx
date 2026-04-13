@@ -34,7 +34,7 @@ function StatCard({ label, value, icon, color }: {
   )
 }
 
-export function OrdersClient({ initialData, userEmail, isAdmin }: Props) {
+export function OrdersClient({ initialData, userEmail }: Props) {
   const [tab, setTab] = useState<'mine' | 'all'>('mine')
   const [search, setSearch] = useState('')
   const [podFilter, setPodFilter] = useState('All')

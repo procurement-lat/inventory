@@ -5,7 +5,7 @@ import { getCachedPurchaseRequests, getCachedInventory } from '@/lib/sheets-cach
 import { PurchaseRequest } from '@/types/orders'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ShoppingCart, CheckCircle, Package, AlertTriangle, Clock, XCircle } from 'lucide-react'
+import { ShoppingCart, CheckCircle, AlertTriangle, Clock } from 'lucide-react'
 import Link from 'next/link'
 
 function formatDate(ts: string) {

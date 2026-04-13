@@ -1,7 +1,7 @@
 import { google } from 'googleapis'
 import { InventoryItem } from '@/types/inventory'
 import { AuditEntry } from '@/types/audit'
-import { PurchaseRequest, PurchaseRequestItem, LinkType } from '@/types/orders'
+import { PurchaseRequest, LinkType } from '@/types/orders'
 
 function getAuth() {
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n')
