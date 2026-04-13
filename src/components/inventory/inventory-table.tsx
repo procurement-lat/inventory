@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useRef, useEffect } from 'react'
+import Fuse from 'fuse.js'
 import { InventoryItem } from '@/types/inventory'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -46,16 +47,24 @@ function SearchBox({ items, onSelect, onSearch, value, onChange }: {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
+  const fuse = useMemo(() => new Fuse(items, {
+    keys: [
+      { name: 'itemName',    weight: 3 },
+      { name: 'itemId',      weight: 2 },
+      { name: 'description', weight: 2 },
+      { name: 'category',    weight: 1 },
+      { name: 'location',    weight: 1 },
+    ],
+    threshold: 0.35,       // 0=exact, 1=match anything — 0.35 is fuzzy but relevant
+    includeScore: true,
+    ignoreLocation: true,  // match anywhere in the string, not just start
+    minMatchCharLength: 2,
+  }), [items])
+
   const suggestions = useMemo(() => {
     if (!value.trim()) return []
-    const q = value.toLowerCase()
-    return items.filter((item) =>
-      item.itemId.toLowerCase().includes(q) ||
-      displayName(item).toLowerCase().includes(q) ||
-      item.description.toLowerCase().includes(q) ||
-      item.category.toLowerCase().includes(q)
-    ).slice(0, 8)
-  }, [items, value])
+    return fuse.search(value).slice(0, 8).map(r => r.item)
+  }, [fuse, value])
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -365,18 +374,31 @@ export function InventoryTable({ items, categories }: Props) {
   const locations = useMemo(() =>
     Array.from(new Set(items.map((i) => i.location).filter(Boolean))).sort(), [items])
 
+  // Fuse instance for grid search
+  const gridFuse = useMemo(() => new Fuse(items, {
+    keys: [
+      { name: 'itemName',    weight: 3 },
+      { name: 'itemId',      weight: 2 },
+      { name: 'description', weight: 2 },
+      { name: 'category',    weight: 1 },
+      { name: 'location',    weight: 1 },
+    ],
+    threshold: 0.35,
+    includeScore: true,
+    ignoreLocation: true,
+    minMatchCharLength: 2,
+  }), [items])
+
   // Items shown in grid (only when in category view or search mode)
   const filteredItems = useMemo(() => {
     if (!isSearchMode && !activeCategory) return []
 
-    return items.filter((item) => {
-      const q = searchApplied.toLowerCase()
-      const matchesSearch = !q ||
-        item.itemId.toLowerCase().includes(q) ||
-        displayName(item).toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
+    // Get search-matched items (fuzzy), or all items if no query
+    const searchMatched = searchApplied.trim()
+      ? gridFuse.search(searchApplied).map(r => r.item)
+      : items
 
+    return searchMatched.filter((item) => {
       const matchesCategory = !activeCategory || activeCategory === '__filtered__' || item.category === activeCategory
       const matchesLocation = locationFilter === 'all' || item.location === locationFilter
       const matchesStock =
@@ -385,7 +407,7 @@ export function InventoryTable({ items, categories }: Props) {
         (stockFilter === 'low' && item.minThreshold > 0 && item.stockTotal <= item.minThreshold && item.stockTotal > 0) ||
         (stockFilter === 'out' && item.stockTotal === 0)
 
-      return matchesSearch && matchesCategory && matchesLocation && matchesStock
+      return matchesCategory && matchesLocation && matchesStock
     })
   }, [items, searchApplied, activeCategory, locationFilter, stockFilter, isSearchMode])
 
