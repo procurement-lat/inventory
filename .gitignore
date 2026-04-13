@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env.local
+
+# local data scripts & generated files
+/data/
+*.xlsx
+*.csv
+*.pdf

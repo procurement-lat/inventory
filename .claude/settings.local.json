@@ -4,7 +4,22 @@
       "Bash(npm --version)",
       "Bash(npx --version)",
       "WebSearch",
-      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)"
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
+      "Bash(npm install:*)",
+      "WebFetch(domain:docs.google.com)",
+      "Bash(python3 -c \"import reportlab\")",
+      "Bash(pip3 install:*)",
+      "Bash(open /Users/jitu/Desktop/VS/Inventory/data/mechanical-inventory.pdf)",
+      "Bash(python3 /Users/jitu/Desktop/VS/Inventory/data/generate_pdf.py)",
+      "Bash(curl -s \"https://www.amazon.in/s?k=T-Motor+U7+KV490+brushless+motor\" -H \"User-Agent: Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\")",
+      "Bash(curl -s \"https://www.amazon.in/s?k=T-Motor+MN3110+fixed+wing+UAV+motor\" -H \"User-Agent: Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\")",
+      "Bash(curl -s \"https://www.amazon.in/s?k=Emax+ECOII+2306+1900KV+brushless+motor\" -H \"User-Agent: Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\")",
+      "Bash(curl -s \"https://www.amazon.in/s?k=Emax+ECOII+2207+2400KV+brushless+motor\" -H \"User-Agent: Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\")",
+      "Bash(python3 /Users/jitu/Desktop/VS/Inventory/data/enrich_links.py)",
+      "Bash(python3 -c ':*)",
+      "WebFetch(domain:www.digikey.com)",
+      "WebFetch(domain:infineon.com)",
+      "WebFetch(domain:www.belfuse.com)"
     ]
   }
 }
